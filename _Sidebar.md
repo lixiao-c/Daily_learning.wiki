@@ -1,5 +1,5 @@
 1.[Qemu](https://github.com/lixiao-c/Daily_learning/wiki/Qemu)
 
-2.linux
+2.[linux](https://github.com/lixiao-c/Daily_learning/wiki/Linux)
 
 3.distribute
