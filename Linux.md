@@ -1,1 +1,1 @@
-[linux io 1](1111)
+[linux io 1](https://github.com/lixiao-c/Daily_learning/wiki/Linux-IO-1)
