@@ -26,6 +26,7 @@ int munmap(void *addr, size_t length);
 在默认使用mmap时，mmap并不会真的将文件的内容拷贝到内存中，而是等到读取相应内存时，触发缺页中断，才会读取文件。当使用MAP_POPULATE的标志时，mmap则会一开始就将文件内容拷贝到内存中，在读取时就不会有缺页的现象了。
 
 对此，有研究表明使用mmap读取文件的速度并不一定比传统的read快，甚至性能还略有下降。在使用Ext4-DAX的系统中，以4K大小顺序读4G文件，最后花费的时间如下图：
+![mmap read对比图](https://github.com/lixiao-c/Daily_learning/blob/master/mmap%26read.PNG)
 
 造成这种情况的原因主要是频繁的用户态与内核态的切换。每次读4k，在使用默认的mmap时，几乎每一次都会缺页，造成用户态和内核态的频繁切换，如果是更细粒度的读，估计这种情况会大大缓解。
 
