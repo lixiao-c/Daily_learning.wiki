@@ -20,7 +20,7 @@ int munmap(void *addr, size_t length);
 映射之后便可以使用mmset或mcopy进行内存操作，此时内存页会被变为脏页，OS会写会到相应文件中，但这种方式不能保证内存中的内容和磁盘内容始终一致。强一致性可以使用msync进行同步。在pm上也可以使用__mm_clflush进行cache line刷新。因为pm设备是挂在内存总线上的，因此cache的刷会就会使pm同步。
 
 在pm上使用mmap的代码参见
-IO_interface_flush.c
+[IO_PM_interface_flush.c](https://github.com/lixiao-c/Daily_learning/blob/master/IO_PM_interfaces.c)
 
 ## mmap原理
 在默认使用mmap时，mmap并不会真的将文件的内容拷贝到内存中，而是等到读取相应内存时，触发缺页中断，才会读取文件。当使用MAP_POPULATE的标志时，mmap则会一开始就将文件内容拷贝到内存中，在读取时就不会有缺页的现象了。
