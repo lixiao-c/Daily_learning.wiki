@@ -31,3 +31,6 @@ int munmap(void *addr, size_t length);
 造成这种情况的原因主要是频繁的用户态与内核态的切换。每次读4k，在使用默认的mmap时，几乎每一次都会缺页，造成用户态和内核态的频繁切换，如果是更细粒度的读，估计这种情况会大大缓解。
 
 在参考文献中的论文中，提出来mmap-ahead的方式，仿照read-ahead进行预取，节省状态切换的时间，不失为一种好的解决办法。
+## 参考文献
+1. http://www.man7.org/linux/man-pages/man2/mmap.2.html<br>
+1. Jungsik Choi, Jiwon Kim, Hwansoo Han,"Efficient Memory Mapped File I/O for In-Memory File Systems"
