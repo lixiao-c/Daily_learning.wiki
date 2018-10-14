@@ -35,9 +35,7 @@ dd if=/dev/zero of=/tempfile
 将0填充到创建的tmpfile中，直到0占满整个空间，需要停止所有进程
 rm -f /tempfile
 停止虚拟机
-mv image.qcow2 image.qcow2_backup
-qemu-img convert -O qcow2 image.qcow2_backup image.qcow2
-qemu-img convert -O qcow2 -c image.qcow2_backup image.qcow2
+qemu-img convert -O qcow2 image.qcow2  image_dep.qcow2
 ```
 原理很简单：手动将虚机磁盘的资源回收(linux可用dd命令，windows可用sdelete工具)，然后关机，将qcow2文件利用qemu-img的convert命令转化为另一块新盘并替换掉。
 
