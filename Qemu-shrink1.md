@@ -39,6 +39,13 @@ qemu-img convert -O qcow2 image.qcow2  image_dep.qcow2
 ```
 原理很简单：手动将虚机磁盘的资源回收(linux可用dd命令，windows可用sdelete工具)，然后关机，将qcow2文件利用qemu-img的convert命令转化为另一块新盘并替换掉。
 
+实际测试的结果如下：
+```
+一开始我们有一镜像vm2.img，大小为4G。按照上面的做法，首先将磁盘清零，然后关机，
+convert，成功将镜像大小缩小为1.5G。原镜像由于磁盘被写入了0，所以大小为18G。
+```
+![](https://github.com/lixiao-c/Daily_learning/blob/master/qemu_shrink/shrink_result.PNG)
+
 ### 2.2在线空间回收
 ```
 (1) 原理：利用的TRIM功能，其原理下个小节细说
