@@ -4,4 +4,4 @@
 
 3.distribute
 
-4.[NJU_PA](https://github.com/lixiao-c/Daily_learning/wiki/NJUPA)
+4.[NJU_PA](https://github.com/lixiao-c/Daily_learning/wiki/NJU_PA)
