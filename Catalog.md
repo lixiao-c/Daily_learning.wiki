@@ -3,3 +3,5 @@
 2.[linux](https://github.com/lixiao-c/Daily_learning/wiki/Linux)
 
 3.distribute
+
+4.[NJU_PA](https://github.com/lixiao-c/Daily_learning/wiki/NJUPA)
