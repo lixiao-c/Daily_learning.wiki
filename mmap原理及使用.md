@@ -98,6 +98,7 @@ send.c
     addr=mmap(NULL,LEN,PROT_READ|PROT_WRITE,MAP_SHARED,fd,0);
    *(addr)='c';
 ```
+具体代码可参见mmap/receive.c、 mmap/send.c。
 也可以对匿名映射使用共享内存，但应该使用fork生成子进程，在父子进程之间进行共享内存通信。
 
 ### 五、段错误和总线错误
